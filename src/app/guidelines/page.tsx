@@ -21,11 +21,28 @@ export default function Guidelines() {
         <li>A public GitHub repository.</li>
         <li>An open source licence.</li>
         <li>
+          A contributing guide (for example a <code>CONTRIBUTING.md</code>{" "}
+          file).
+        </li>
+        <li>A Code of Conduct.</li>
+        <li>
+          At least one open issue labelled <code>good first issue</code> or{" "}
+          <code>help wanted</code>.
+        </li>
+        <li>
+          Recent activity: a commit, or a reply to an issue, in the last 3
+          months.
+        </li>
+        <li>
           To be a real project: something with code, not a placeholder or an
           empty demo.
         </li>
         <li>No spam, malware or harmful content.</li>
       </ul>
+      <p>
+        These requirements are checked when a project is listed, alongside the
+        star guide below.
+      </p>
 
       <h2>Smaller projects only</h2>
       <p>
