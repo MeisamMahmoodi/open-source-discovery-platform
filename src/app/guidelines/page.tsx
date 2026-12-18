@@ -52,8 +52,10 @@ export default function Guidelines() {
         because they already get plenty of attention.
       </p>
       <p>
-        The site owner decides case by case, using usually under 1,000 stars as
-        a rough guide rather than a hard rule.
+        The site owner decides case by case, using usually under 500 stars as
+        a rough guide rather than a hard rule. The guide is checked when a
+        project is listed: a listed project that grows past 500 stars stays
+        listed.
       </p>
 
       <h2>How to submit</h2>
