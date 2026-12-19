@@ -16,6 +16,16 @@ export const metadata: Metadata = {
     default: siteName,
     template: `%s | ${siteName}`,
   },
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: "/feed.xml",
+          title: `${siteName} RSS Feed`,
+        },
+      ],
+    },
+  },
   description: siteDescription,
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
