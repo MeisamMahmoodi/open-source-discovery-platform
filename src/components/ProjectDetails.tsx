@@ -29,12 +29,18 @@ export async function ProjectDetails({
       {
         "@type": "ListItem",
         position: 1,
+        name: "Home",
+        item: `${siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
         name: "Projects",
         item: `${siteUrl}/projects`,
       },
       {
         "@type": "ListItem",
-        position: 2,
+        position: 3,
         name: project.name,
         item: `${siteUrl}${getProjectPath(project)}`,
       },
@@ -51,6 +57,12 @@ export async function ProjectDetails({
       />
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
         <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="link">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">›</li>
           <li>
             <Link href="/projects" className="link">
               Projects
