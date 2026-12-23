@@ -16,13 +16,19 @@ export function MobileMenu() {
         setIsOpen(false)
     }
 
+    function handleKeyDown(event: React.KeyboardEvent) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    }
+
     return (
-        <div>
-            <button onClick={toggleMenu} className="md:hidden flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
+        <div onKeyDown={handleKeyDown}>
+            <button onClick={toggleMenu} aria-controls="mobile-menu" className="md:hidden flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
                 {isOpen ? <X /> : <Menu />}
             </button>
             {isOpen && (
-                <nav onClick={closeMenu} className="absolute right-6 top-full mt-2 flex flex-col items-start whitespace-nowrap rounded border border-black/10 bg-[var(--background)] px-6 py-2 shadow-md">
+                <nav id="mobile-menu" onClick={closeMenu} className="absolute right-6 top-full mt-2 flex flex-col items-start whitespace-nowrap rounded border border-black/10 bg-[var(--background)] px-6 py-2 shadow-md">
                     <NavLinks linkClassName="flex min-h-11 items-center"/>
                 </nav>
             )}
