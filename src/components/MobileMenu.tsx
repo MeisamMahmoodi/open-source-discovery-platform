@@ -13,7 +13,9 @@ export function MobileMenu() {
 
     return (
         <div>
-            <button onClick={toggleMenu}>{isOpen ? <X /> : <Menu />}</button>
+            <button onClick={toggleMenu} className="md:hidden">
+                {isOpen ? <X /> : <Menu />}
+            </button>
         </div>
     )
 }

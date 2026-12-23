@@ -22,7 +22,7 @@ export function SiteHeader() {
         <Link className={`${focusClassName} font-bold text-lg`} href="/">
           {siteName}
         </Link>
-        <nav aria-label="Main" className="flex gap-6">
+        <nav aria-label="Main" className="hidden gap-6 md:flex">
           {/* Reading the URL needs Suspense so routes still prerender with
               Cache Components. The fallback shows the same links. */}
           <Suspense
