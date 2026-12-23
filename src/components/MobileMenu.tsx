@@ -5,46 +5,45 @@ import { Menu, X } from "lucide-react";
 import { NavLinks } from "@/components/NavLinks";
 
 interface MobileMenuProps {
-    linkClassName: string;
+  linkClassName: string;
 }
 
 export function MobileMenu({ linkClassName }: MobileMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-    const [isOpen, setIsOpen] = useState(false);
-    const menuRef = useRef<HTMLElement>(null);
-    const buttonRef = useRef<HTMLButtonElement>(null)
-
-    useEffect(() => {
-        if (isOpen) {
-            menuRef.current?.querySelector("a")?.focus();
-        }
-    }, [isOpen])
-
-    function toggleMenu() {
-        setIsOpen(!isOpen)
+  useEffect(() => {
+    if (isOpen) {
+      menuRef.current?.querySelector("a")?.focus();
     }
+  }, [isOpen]);
 
-    function closeMenu() {
-        setIsOpen(false)
+  function toggleMenu() {
+    setIsOpen(!isOpen);
+  }
+
+  function closeMenu() {
+    setIsOpen(false);
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "Escape") {
+      closeMenu();
+      buttonRef.current?.focus();
     }
+  }
 
-    function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.key === "Escape") {
-            closeMenu();
-            buttonRef.current?.focus()
-        }
-    }
-
-    return (
-        <div onKeyDown={handleKeyDown}>
-            <button onClick={toggleMenu} ref={buttonRef} aria-controls="mobile-menu" className="md:hidden flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
-                {isOpen ? <X /> : <Menu />}
-            </button>
-            {isOpen && (
-                <nav id="mobile-menu" aria-label="Main" ref={menuRef} onClick={closeMenu} className="absolute right-6 top-full mt-2 flex flex-col items-start whitespace-nowrap rounded border border-black/10 bg-[var(--background)] px-6 py-2 shadow-md">
-                    <NavLinks linkClassName={`${linkClassName} flex min-h-11 items-center`} />
-                </nav>
-            )}
-        </div>
-    )
+  return (
+    <div onKeyDown={handleKeyDown}>
+      <button onClick={toggleMenu} ref={buttonRef} aria-controls="mobile-menu" className="md:hidden flex min-h-11 min-w-11 items-center justify-center" aria-label="Menu" aria-expanded={isOpen}>
+        {isOpen ? <X /> : <Menu />}
+      </button>
+      {isOpen && (
+        <nav id="mobile-menu" aria-label="Main" ref={menuRef} onClick={closeMenu} className="absolute right-6 top-full mt-2 flex flex-col items-start whitespace-nowrap rounded border border-black/10 bg-[var(--background)] px-6 py-2 shadow-md">
+          <NavLinks linkClassName={`${linkClassName} flex min-h-11 items-center`} />
+        </nav>
+      )}
+    </div>
+  );
 }
