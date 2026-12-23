@@ -35,7 +35,7 @@ export function SiteHeader() {
             <NavLinks linkClassName={linkClassName} />
           </Suspense>
         </nav>
-        <MobileMenu />
+        <MobileMenu linkClassName={linkClassName}/>
       </div>
     </header>
   );
