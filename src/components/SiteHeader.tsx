@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { NavLinks } from "@/components/NavLinks";
 import { navLinks, siteName } from "@/lib/site";
+import { MobileMenu } from "@/components/MobileMenu";
 
 const focusClassName =
   "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -34,6 +35,7 @@ export function SiteHeader() {
             <NavLinks linkClassName={linkClassName} />
           </Suspense>
         </nav>
+        <MobileMenu />
       </div>
     </header>
   );
